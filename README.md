@@ -1,3 +1,19 @@
+# R-PULSE: Reliability-Aware Phase Evolution for Non-Stationary Time Series Forecasting
+
+This repository is a coursework extension of the original [PULSE](https://github.com/Gemost/PULSE) project. The extension investigates counterfactual cycle perturbation and historical forecast-gain calibration for reliability-aware forecasting under distribution shifts.
+
+课程材料
+
+- [课程报告](report.md)
+- [相关进展综述](相关进展综述.md)
+- [部署与测试记录](docs/coursework-status.md)
+
+当前状态
+
+原始 PULSE 代码已保留，课程扩展处于开发阶段。候选创新点仍需由文献检索 Agent 完成论文与专利查新后确定，实验结果以仓库中的实际日志为准。
+
+---
+
 # PULSE: Generative Phase Evolution for Non-Stationary Time Series Forecasting
 
 Welcome to the official repository of the PULSE paper: **"Generative Phase Evolution for Non-Stationary Time Series Forecasting"**.

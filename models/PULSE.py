@@ -106,10 +106,10 @@ class Model(nn.Module):
 
     def norm(self, x, cycle_index, timestamp_x):
 
-        gather_index = (cycle_index.view(-1, 1) - torch.arange(self.seq_len, device=x.device).view(1, -1)) % self.inv_len
-        phase_anchor_x = self.codebook[gather_index]+timestamp_x
+        gather_index = (cycle_index.view(-1, 1) - torch.arange(self.seq_len, device=x.device).view(1, -1)) % self.inv_len  # 式(1) 按周期长度回绕，得到历史相位索引
+        phase_anchor_x = self.codebook[gather_index]+timestamp_x  # 式(2) 码本与时间编码相加构成历史锚点
 
-        residual_x = x - phase_anchor_x
+        residual_x = x - phase_anchor_x  # 式(3) 仅对减去锚点后的残差归一化，再加回锚点
 
         residual_x_norm, (mean, var) = self.revin(residual_x, return_stats=True)
 
@@ -134,11 +134,11 @@ class Model(nn.Module):
         feat_y = self.projection_2(feat_y.permute(0, 2, 1))
 
 
-        router_buffer, _ = self.router_sender(feat_x, feat_y, feat_y, attn_mask=None)
+        router_buffer, _ = self.router_sender(feat_x, feat_y, feat_y, attn_mask=None)  # 式(4) 两次交叉注意力，先汇聚再回传
         router_receive, _ = self.router_receiver(feat_y, router_buffer, router_buffer, attn_mask=None)
 
 
-        E = self.projection_3(router_receive).permute(0, 2, 1).reshape(b, c, -1).permute(0, 2, 1)
+        E = self.projection_3(router_receive).permute(0, 2, 1).reshape(b, c, -1).permute(0, 2, 1)  # 式(5) 将路由结果投影到预测窗口
 
         E = E[:, -self.pred_len:, :]
 
@@ -146,10 +146,10 @@ class Model(nn.Module):
 
     def denorm(self, y_backbone, phase_anchor_x, mean, var,timestamp_y):
 
-        phase_anchor_y = self.phase_router(y_backbone, phase_anchor_x)+timestamp_y
+        phase_anchor_y = self.phase_router(y_backbone, phase_anchor_x)+timestamp_y  # 式(5) 加入未来时间编码构造未来锚点
 
 
-        residual_y = y_backbone - phase_anchor_y
+        residual_y = y_backbone - phase_anchor_y  # 式(6) 从预测中扣除未来锚点，对残差逆归一化后加回
 
         residual_y_denorm = self.revin.reverse(residual_y, mean=mean, var=var)
 
@@ -169,7 +169,7 @@ class Model(nn.Module):
             lam = np.random.beta(0.15, 0.15)
             batch_size = x.shape[0]
             index = torch.randperm(batch_size).to(x.device)
-
+  # 式(7) 同一权重混合输入、均值和标准差
             x_in_mixed = lam * x_in + (1.0 - lam) * x_in[index, :]
             mean_mixed = lam * mean + (1.0 - lam) * mean[index, :]
             sigma = torch.sqrt(var + 1e-5)
@@ -183,7 +183,7 @@ class Model(nn.Module):
 
         y_backbone = self.backbone(x_in_mixed.permute(0, 2, 1)).permute(0, 2, 1)
 
-        y_final = self.denorm(y_backbone,phase_anchor_x,mean_mixed,var_mixed,timestamp_y)
+        y_final = self.denorm(y_backbone,phase_anchor_x,mean_mixed,var_mixed,timestamp_y)  # 式(8) 使用混合统计量重建预测，推理时使用原统计量
         
         if self.training:
             return y_final, mixup_params
