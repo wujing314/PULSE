@@ -206,7 +206,7 @@ class Exp_Main(Exp_Basic):
                     if mixup_params is not None:
                         lam, index = mixup_params
 
-                        batch_y= lam * batch_y + (1 - lam) * batch_y[index, :]
+                        batch_y= lam * batch_y + (1 - lam) * batch_y[index, :]  # 式(7) 配套目标使用相同的置换和混合权重
                     loss = 0
 
 
@@ -222,13 +222,13 @@ class Exp_Main(Exp_Basic):
                     if self.args.auxi_lambda:
                         # fft shape: [B, P, D]
                         if self.args.auxi_mode == "fft":
-                            loss_auxi = torch.fft.fft(outputs, dim=1) - torch.fft.fft(batch_y, dim=1)
+                            loss_auxi = torch.fft.fft(outputs, dim=1) - torch.fft.fft(batch_y, dim=1)  # 式(9) 沿预测时间轴计算复频谱差
 
                         elif self.args.auxi_mode == "rfft":
                             if self.args.auxi_type == 'complex':
                                 loss_auxi = torch.fft.rfft(outputs, dim=1) - torch.fft.rfft(batch_y, dim=1)
                         if self.args.auxi_loss == "MAE":
-                            loss_auxi = loss_auxi.abs().mean() if self.args.module_first else loss_auxi.mean().abs()  # check the dim of fft
+                            loss_auxi = loss_auxi.abs().mean() if self.args.module_first else loss_auxi.mean().abs()  # check the dim of fft  # 式(9) 默认先取复数模再求平均
                         elif self.args.auxi_loss == "MSE":
                             loss_auxi = (loss_auxi.abs()**2).mean() if self.args.module_first else (loss_auxi**2).mean().abs()
                         else:

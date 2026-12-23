@@ -1,0 +1,5 @@
+ETTh1 | CPU | torch 2.10.0+cu126 | untrained | shape (5, 96, 7) | finite PASS
+day 1 mean absolute output change 0.133607
+day 2 mean absolute output change 0.058434
+day 3 mean absolute output change 0.096781
+day 4 mean absolute output change 0.127403
