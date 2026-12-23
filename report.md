@@ -1,81 +1,109 @@
-# PULSE 课程报告（阶段稿）
+# R-PULSE 课程报告
 
-[ICML 2026 论文集](https://proceedings.mlr.press/v306/liu26dn.html) · [原文与公式](https://arxiv.org/html/2605.16793v1) · [基准代码](https://github.com/Gemost/PULSE/tree/b26449764b72bfc6aa0d5b961d702f0b59da3848)
+## 1. 论文总结
 
-## 论文总结与原文贡献
+【困难/问题】非平稳时间序列的周期结构会随时间变化。直接归一化整个输入窗口容易丢失全局相位信息，形成相位遗忘；直接复制历史周期又无法描述未来相位演化，在异方差分布变化下还可能出现尺度坍缩。
 
-在非平稳时间序列预测中，历史与未来的周期结构可能发生变化。直接对整个窗口归一化容易削弱全局相位信息，沿用历史周期又难以反映未来变化。作者把这种全局时间背景的丢失称为“相位遗忘”。PULSE 将确定性结构与随机残差分开，仅对残差归一化，再由相位路由器生成未来锚点，重建预测。
+【创新点】PULSE 构建相位锚点，将序列分解为确定性相位结构和随机残差，仅对残差进行可逆实例归一化；设计 Phase Router，通过双阶段交叉注意力生成未来相位锚点，再将预测残差逆归一化并与未来锚点相加；提出 Statistic-Aware Mixup，同步混合残差样本及其统计量，模拟未见分布并提升泛化能力。
 
-以下保留原文引言列出的四项贡献，按原顺序中文转述。
+【原文贡献】①通过物理启发框架将演化结构与随机残差解耦，缓解相位遗忘；②提出生成式相位演化机制，突破静态周期假设；③提出统计量感知混合增强策略，缓解异方差变化下的尺度坍缩；④以较低复杂度的 MLP 获得有竞争力的预测性能。
 
-1. **物理启发框架**。用三个假设描述非平稳性，把演化结构与随机残差分离，缓解相位遗忘。
-2. **生成式相位演化**。Phase Router 主动预测确定性结构的变化，放宽周期固定假设。
-3. **流形感知泛化**。统计量感知混合增强（SAM）同步混合样本和残差统计量，模拟未见分布，缓解异方差变化下的尺度坍缩。
-4. **轻量模型的预测表现**。作者报告，简单 MLP 配合该可插拔框架，在多项基准上达到领先或有竞争力的表现。此项为原文结论。
+### 方法流程图及创新点位置
 
-## 课程拓展与流程
-
-异常日可能影响未来相位估计。拟把96小时历史分成四天，逐日用同小时历史中位数替换，记录预测敏感度。影响大也可能意味着信息有用。因此计划在训练集内部按时间滚动，用已揭晓窗口的实际误差变化标注替换是否有益，学习从敏感度到替换收益的映射。推理只使用历史信息，仅在估计有益时融合替换预测。当前只实现敏感度探针，收益估计与融合待开发、查新和验证。
-
-~~~mermaid
+```mermaid
 flowchart TD
- X[历史观测与时间戳] --> A[历史相位锚点]
- A --> B[残差归一化并加回锚点]
- B --> C[训练时使用 SAM]
- C --> D[MLP 初步预测]
- D --> E[相位路由器]
- A --> E
- E --> F[未来锚点]
- F --> G[残差逆归一化并加回锚点]
- D --> G
- X --> H[拓展一 已实现 逐日替换后复用同一模型]
- H --> I[拓展一 已实现 预测敏感度]
- G --> I
- I --> J[拓展二 待开发 历史收益校准]
- J --> K[拓展三 待开发 选择性融合]
- G --> K
- H --> K
- classDef done fill:#bdebd3,color:#111
- classDef plan fill:#ffdfac,color:#111
- class H,I done
- class J,K plan
-~~~
+    A[历史序列与时间戳] --> B[相位码本与时间编码]
+    B --> C[相位锚点]
+    A --> D[残差 = 输入 - 相位锚点]
+    D --> E[RevIN 残差归一化]
+    C --> F[Phase Router]
+    E --> G[MLP Backbone]
+    G --> F
+    F --> H[未来相位锚点]
+    G --> I[预测残差]
+    H --> J[逆归一化与相加]
+    I --> J
+    K[创新点：Statistic-Aware Mixup] --> E
+    L[课程拓展：反事实周期扰动与收益校准] --> J
+```
 
-## 主文公式与代码
+## 2. 论文公式与程序代码行号对照
 
-行号按上方基准版本，附带源码的注释不改变行号。M 为 [models/PULSE.py](models/PULSE.py)，T 为 [exp/exp_main.py](exp/exp_main.py)。
+行号以 Fork 仓库中提交后的文件为准。代码修改后应重新核对行号。
 
-|公式|计算|文件及行号|
-|---|---|---|
-|1|历史相位索引|M 109|
-|2|码本查表与时间编码|M 110、162|
-|3|残差标准化后加回锚点|M 15–28、112–118|
-|4|两次交叉注意力|M 125–138|
-|5|投影与未来时间编码|M 141–149、163|
-|6|预测重建|M 30–38、152–159|
-|7|训练样本混合及配套统计量、标签|M 168–178，T 206–209|
-|8|混合统计量逆归一化|M 147–159、184–186|
-|9|频域损失，默认 FFT 后取模求均值|T 223–231|
+| 公式 | 含义 | 文件 | 行号 |
+|---|---|---|---|
+| (1) | 周期相位索引 | `models/PULSE.py` | 109 |
+| (2) | 相位锚点构造 | `models/PULSE.py` | 110 |
+| (3) | 残差归一化和锚点相加 | `models/PULSE.py` | 15–28, 112–118 |
+| (4) | 双阶段交叉注意力 | `models/PULSE.py` | 125–138 |
+| (5) | 未来相位锚点投影 | `models/PULSE.py` | 141–149 |
+| (6) | 预测重建 | `models/PULSE.py` | 152–159 |
+| (7) | 统计量感知 Mixup | `models/PULSE.py` | 168–178 |
+| (8) | 混合统计量下的预测重建 | `models/PULSE.py` | 184–186 |
+| (9) | 频域辅助损失 | `exp/exp_main.py` | 223–231 |
 
-## 部署与运行
+## 3. 安装、数据集与运行
 
-先在 GitHub Fork 原仓库，克隆自己的 Fork。进入仓库根目录，将附带文件按同名路径合并，仅在基准版本一致时直接使用注释文件。在 README.md 首行添加 [课程报告](report.md) 并展示摘要。以下为建议新环境，完整训练尚未验证。
+### 3.1 环境安装
 
-~~~bash
-conda create -n pulse-course python=3.10 -y
-conda activate pulse-course
-python -m pip install -r requirements.txt einops
-~~~
+```bash
+conda create -n rpulse python=3.10 -y
+conda activate rpulse
+python -m pip install -r requirements.txt
+python -m pip install einops scipy tqdm seaborn
+```
 
-PyTorch 负责建模，NumPy 与 pandas 负责数据处理，scikit-learn 负责标准化，Matplotlib 负责绘图，einops 支持张量变换。根据硬件选装适配的 PyTorch。下载 [ETTh1.csv](https://github.com/zhouhaoyi/ETDataset/blob/main/ETT-small/ETTh1.csv)，保存到 all_datasets/ETTh1.csv，保留日期列及七个变量。先运行探针，再单独启动训练。
+主要依赖包括 PyTorch、NumPy、pandas、scikit-learn、Matplotlib 和 einops。GPU 版 PyTorch 应按照本机 CUDA 版本从 PyTorch 官网安装。
 
-~~~bash
-python probe.py
+### 3.2 数据集准备
+
+下载 ETTh1.csv，放置到：
+
+```text
+all_datasets/ETTh1.csv
+```
+
+文件需要保留日期列和七个数值变量。正式实验应固定训练、验证、测试划分，并仅使用训练段拟合标准化参数。
+
+### 3.3 原始 PULSE 运行命令
+
+```bash
 python -u run.py --is_training 1 --root_path ./all_datasets/ --data_path ETTh1.csv --model_id ETTh1_96_96 --model PULSE --data ETTh1 --features M --seq_len 96 --pred_len 96 --enc_in 7 --time_dim 1 --dsa 1 --dsb 1 --ksize 5 --d_model 16 --inv_len 96 --patch_size 24 --rec_lambda 0 --auxi_lambda 1 --train_epochs 30 --patience 5 --gpu 0 --freq h --itr 1 --batch_size 256 --learning_rate 0.005 --num_workers 0
-~~~
+```
 
-## 测试记录
+显存不足时将 `batch_size` 改为 64 或 32，并在所有对照实验中保持一致。
 
-[测试脚本](probe.py) · [实测日志](test.log)。CPU，PyTorch 2.10.0+cu126，种子42，未训练模型。取前192行在片段内标准化，构造5个重叠窗口，使用简化小时编码。输出形状 (5,96,7)，全部为有限值。依次替换第1至4天，输出平均绝对变化为 0.133607、0.058434、0.096781、0.127403。脚本使用 torch.median，偶数个值取较小的中间值。片段标准化只用于接口检查，不用于精度评估。
+## 4. 测试与运行结果截图
 
-完整训练入口因当前环境缺少 scikit-learn 中断。待补训练、测试终端原始截图与预测图。正式实验仅用训练段拟合标准化参数，固定数据切分和种子，对比原模型、无条件替换、敏感度选择和收益校准选择，分别报告正常及异常窗口的 MAE、MSE 和推理时间。
+本节必须放置真实运行截图，建议保存到 `docs/screenshots/`，并在此插入：
+
+```markdown
+![环境与GPU检测](docs/screenshots/01-environment.png)
+![数据集加载和训练日志](docs/screenshots/02-training.png)
+![预测曲线](docs/screenshots/03-prediction.png)
+![对比和消融实验](docs/screenshots/04-ablation.png)
+```
+
+截图至少应显示运行命令、数据集、模型、训练轮次、MSE、MAE 和输出文件路径。未完成完整训练前，不要把前向探针结果写成精度提升结论。
+
+## 5. 论文公式对应代码注释
+
+在 `models/PULSE.py` 和 `exp/exp_main.py` 中，公式对应语句旁添加注释。例如：
+
+```python
+# Equation (3): only the residual is normalized, while the deterministic
+# phase anchor is retained and added back to preserve global phase information.
+residual_x = x - phase_anchor_x
+residual_x_norm, (mean, var) = self.revin(residual_x, return_stats=True)
+```
+
+```python
+# Equation (4): cross-attention routes historical anchors and backbone
+# predictions to estimate the future phase evolution.
+router_buffer, _ = self.router_sender(feat_x, feat_y, feat_y, attn_mask=None)
+```
+
+## 6. 课程拓展与实验计划
+
+拟增加反事实周期扰动、历史预测收益校准和选择性融合模块。该创新点必须先经过文献检索 Agent 和专利查新。最终实验应比较原始 PULSE、无选择的周期替换、可靠性评分模型和完整 R-PULSE，并报告 MSE、MAE、参数量、推理时间及异常窗口表现。
