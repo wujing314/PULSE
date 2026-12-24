@@ -76,6 +76,12 @@ python -u run.py --is_training 1 --root_path ./all_datasets/ --data_path ETTh1.c
 
 ## 4. 测试与运行结果截图
 
+### 已完成的实测
+
+ETTh1 多变量 96→96，种子 2024，PULSE 于第 25 轮早停，最终测试 MSE 0.361485、MAE 0.390020。收益选择在原始测试集的 MAE 为 0.391816，在第 3 天全通道加两个标准差的模拟偏移下为 0.552380，未超过该场景的最大敏感度策略（0.422092）。详见[实验条件与复跑命令](docs/weekly/2026-12-21/README.md)、[训练日志](docs/weekly/2026-12-21/training.log)和[对照指标](docs/weekly/2026-12-21/metrics.csv)。
+
+### 待补的截图
+
 本节必须放置真实运行截图，建议保存到 `docs/screenshots/`，并在此插入：
 
 ```markdown

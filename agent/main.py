@@ -49,7 +49,7 @@ def generate(data, notes, folder):
             lines.append(f"  - [{num} · {title}](https://patents.google.com/patent/{num}/zh)")
     for query in notes['failed']:
         lines.append(f"- 2026-12-24 公布站高级查询页超时，待补查「{query}」。")
-    lines += ['', '另外通过公开专利文本检索以下关键词并人工核读相应段落。','',
+    lines += ['', '2026-12-24 通过 Google Patents 公开文本补检两组超时主题并核读下表段落。补检与公布站分页覆盖范围不同。','',
               '|公开号与关键词|核读位置|已公开手段|重叠与差异|','|---|---|---|---|']
     for num,q,loc,method,gap in notes['patents']:
         lines.append(f'|[{num}](https://patents.google.com/patent/{num}/zh) · {q}|{loc}|{method}|{gap}|')

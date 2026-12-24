@@ -44,7 +44,7 @@ class EarlyStopping:
         self.counter = 0
         self.best_score = None
         self.early_stop = False
-        self.val_loss_min = np.Inf
+        self.val_loss_min = np.inf  # NumPy 2 removed the Inf alias
         self.delta = delta
 
     def __call__(self, val_loss, model, path):

@@ -5,12 +5,13 @@ This repository is a coursework extension of the original [PULSE](https://github
 课程材料
 
 - [课程报告](report.md)
+- [本周工作记录与实验结果（12 月 21–27 日，截至 24 日）](docs/weekly/2026-12-21/README.md)
 - [Agent 生成的相关进展综述](相关进展综述.md) · [检索与离线复现](agent/README.md)
 - [部署与测试记录](docs/coursework-status.md)
 
 当前状态
 
-已完成论文检索与专利初筛。课程扩展拟检验同一模型逐日替换的成对收益，尚待补查和训练验证。
+已完成 ETTh1 基线训练和四种策略对照。原始输入上 PULSE 的 MAE 最低，单日模拟偏移下最大敏感度选择表现最好。成对收益选择仍需校准。
 
 ---
 

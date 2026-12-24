@@ -4,3 +4,5 @@ __pycache__/
 .env
 .venv/
 outputs/patent-search/
+outputs/weekly-env/
+outputs/weekly-run/
