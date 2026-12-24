@@ -1,2 +1,6 @@
 all_datasets/
 checkpoints/
+__pycache__/
+.env
+.venv/
+outputs/patent-search/

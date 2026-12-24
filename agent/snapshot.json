@@ -1,0 +1,512 @@
+{
+  "plan": {
+    "seed": [
+      "2605.16793",
+      "2409.18479",
+      "2107.14317"
+    ],
+    "topics": [
+      [
+        "周期建模",
+        "time series forecasting periodic patterns CycleNet",
+        "phase evolution time series forecasting",
+        "periodic|phase|seasonal|cycle"
+      ],
+      [
+        "窗口干预",
+        "time series forecasting counterfactual explanations perturbation",
+        "feature importance time series predictions window removal",
+        "counterfactual|perturbation|occlusion|feature importance|explainab"
+      ],
+      [
+        "预测选择",
+        "time series forecasting dynamic ensemble selection forecast errors",
+        "FFORMA feature based forecast model averaging",
+        "ensemble|combination|averaging|selection|weighting"
+      ],
+      [
+        "联合检索",
+        "time series forecasting counterfactual replacement forecast error model selection",
+        "time series forecasting input selection historical forecast loss",
+        "counterfactual|replacement|selection"
+      ]
+    ]
+  },
+  "events": [
+    {
+      "source": "arXiv",
+      "query": "2605.16793",
+      "at": "2026-12-24T22:08:16+08:00",
+      "count": 1
+    },
+    {
+      "source": "arXiv",
+      "query": "2409.18479",
+      "at": "2026-12-24T22:08:24+08:00",
+      "count": 1
+    },
+    {
+      "source": "arXiv",
+      "query": "2107.14317",
+      "at": "2026-12-24T22:08:31+08:00",
+      "count": 1
+    },
+    {
+      "source": "Crossref",
+      "query": "time series forecasting periodic patterns CycleNet",
+      "at": "2026-12-24T22:08:37+08:00",
+      "count": 10,
+      "hits": 9
+    },
+    {
+      "source": "Crossref",
+      "query": "time series forecasting counterfactual explanations perturbation",
+      "at": "2026-12-24T22:08:46+08:00",
+      "count": 12,
+      "hits": 12
+    },
+    {
+      "source": "Crossref",
+      "query": "time series forecasting dynamic ensemble selection forecast errors",
+      "at": "2026-12-24T22:08:53+08:00",
+      "count": 12,
+      "hits": 12
+    },
+    {
+      "source": "Crossref",
+      "query": "time series forecasting counterfactual replacement forecast error model selection",
+      "at": "2026-12-24T22:09:02+08:00",
+      "count": 11,
+      "hits": 10
+    },
+    {
+      "source": "Crossref",
+      "query": "test time augmentation selection for time series forecasting",
+      "at": "2026-12-24T22:11:20+08:00",
+      "count": 12,
+      "reason": "没有标题同时出现干预词与收益或选择词，追加测试时增强检索"
+    }
+  ],
+  "papers": [
+    {
+      "title": "PULSE: Generative Phase Evolution for Non-Stationary Time Series Forecasting",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2605.16793",
+      "topic": "种子",
+      "event": 1
+    },
+    {
+      "title": "CycleNet: Enhancing Time Series Forecasting through Modeling Periodic Patterns",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2409.18479",
+      "topic": "种子",
+      "event": 2
+    },
+    {
+      "title": "Temporal Dependencies in Feature Importance for Time Series Predictions",
+      "year": "2021",
+      "url": "https://arxiv.org/abs/2107.14317",
+      "topic": "种子",
+      "event": 3
+    },
+    {
+      "title": "CycleNet: Enhancing Time Series Forecasting through Modeling Periodic Patterns",
+      "year": "2024",
+      "url": "https://doi.org/10.52202/079017-3373",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "TiP: Analyzing Periodic Time Series Patterns",
+      "year": "2011",
+      "url": "https://doi.org/10.1007/978-3-642-22922-0_37",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Forecasting daily time series using periodic unobserved components time series models",
+      "year": "2006",
+      "url": "https://doi.org/10.1016/j.csda.2005.09.009",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Time Series Forecasting using Clustering with Periodic Pattern",
+      "year": "2015",
+      "url": "https://doi.org/10.5220/0005586900850092",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Performance of periodic time series models in forecasting",
+      "year": "1999",
+      "url": "https://doi.org/10.1007/s001810050055",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "CLinear: An Interpretable Deep Time-Series Forecasting Model for Periodic Time Series",
+      "year": "2025",
+      "url": "https://doi.org/10.1109/jiot.2025.3536460",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Discovering Periodic Patterns in Irregular Time Series",
+      "year": "2019",
+      "url": "https://doi.org/10.1109/icdmw.2019.00147",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Forecasting time series with multiple seasonal patterns",
+      "year": "2008",
+      "url": "https://doi.org/10.1016/j.ejor.2007.08.024",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Forecasting time series with common seasonal patterns",
+      "year": "1993",
+      "url": "https://doi.org/10.1016/0304-4076%2893%2990010-3",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Forecasting time series with common seasonal patterns",
+      "year": "1993",
+      "url": "https://doi.org/10.1016/0304-4076%2893%2990011-s",
+      "topic": "周期建模",
+      "event": 4
+    },
+    {
+      "title": "Counterfactual Explanations for Time Series Forecasting",
+      "year": "2023",
+      "url": "https://doi.org/10.1109/icdm58522.2023.00180",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "Temporally Coherent Counterfactual Explanations for Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1007/978-3-032-37664-0_30",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "PerCE: Hierarchical Perturbation-Based Counterfactual Explanations for Multivariate Time Series Classification",
+      "year": "2025",
+      "url": "https://doi.org/10.1109/access.2025.3639125",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "RL-MCF: Reinforcement Learning for Counterfactual Explanations in Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1007/978-981-92-8131-2_1",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "Counterfactual Explanations for Multivariate Time Series",
+      "year": "2021",
+      "url": "https://doi.org/10.1109/icapai49758.2021.9462056",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "Motif-Guided Time Series Counterfactual Explanations",
+      "year": "2023",
+      "url": "https://doi.org/10.1007/978-3-031-37731-0_16",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "<i>TimeTuner</i> : Diagnosing Time Representations for Time-Series Forecasting with Counterfactual Explanations",
+      "year": "2024",
+      "url": "https://doi.org/10.1109/tvcg.2023.3327389",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "CoMTE: Counterfactual Explanations for Multivariate Time Series.",
+      "year": "2021",
+      "url": "https://doi.org/10.2172/1866905",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "Towards Plausibility in Time Series Counterfactual Explanations",
+      "year": "2026",
+      "url": "https://doi.org/10.1007/978-981-92-0071-9_14",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "TSEvo: Evolutionary Counterfactual Explanations for Time Series Classification",
+      "year": "2022",
+      "url": "https://doi.org/10.1109/icmla55696.2022.00013",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "Generating Sparse Counterfactual Explanations for Multivariate Time Series",
+      "year": "2023",
+      "url": "https://doi.org/10.1007/978-3-031-44223-0_15",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "Reliable Time Series Counterfactual Explanations Guided by ShapeDBA",
+      "year": "2024",
+      "url": "https://doi.org/10.1109/bigdata62323.2024.10825447",
+      "topic": "窗口干预",
+      "event": 5
+    },
+    {
+      "title": "Streaming Time Series Forecasting using Multi-Target Regression with Dynamic Ensemble Selection",
+      "year": "2020",
+      "url": "https://doi.org/10.1109/bigdata50022.2020.9378264",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "A Drift-Based Dynamic Ensemble Members Selection Using Clustering for Time Series Forecasting",
+      "year": "2020",
+      "url": "https://doi.org/10.1007/978-3-030-46150-8_40",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Dynamic Ensemble Multivariate Time Series Forecasting Model for PM2.5",
+      "year": "2023",
+      "url": "https://doi.org/10.32604/csse.2023.024943",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Attention Score-Based Dynamic Ensemble for Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1007/978-981-92-8146-6_18",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Time Series Forecasting Through a Dynamic Weighted Ensemble Approach",
+      "year": "2015",
+      "url": "https://doi.org/10.1007/978-81-322-2538-6_47",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Bayesian optimization based dynamic ensemble for time series forecasting",
+      "year": "2022",
+      "url": "https://doi.org/10.1016/j.ins.2022.01.010",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Dynamic Selection of Weights of Ensemble Models Using Reinforcement Learning for Time-Series Forecasting",
+      "year": "2021",
+      "url": "https://doi.org/10.1007/978-3-030-73103-8_43",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Dynamic Similar Sub-Series Selection Method for Time Series Forecasting",
+      "year": "2018",
+      "url": "https://doi.org/10.1109/access.2018.2843774",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Arbitrated Ensemble for Time Series Forecasting",
+      "year": "2017",
+      "url": "https://doi.org/10.1007/978-3-319-71246-8_29",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Ensemble Time Series Forecasting with XCSF",
+      "year": "2016",
+      "url": "https://doi.org/10.1109/saso.2016.25",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Time Series Forecasting Using Ensemble Model",
+      "year": "2023",
+      "url": "https://doi.org/10.1109/cist56084.2023.10409946",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Attention score-based dynamic ensemble for time series forecasting with an importance greedy diversity model selection",
+      "year": "2027",
+      "url": "https://doi.org/10.1016/j.inffus.2026.104656",
+      "topic": "预测选择",
+      "event": 6
+    },
+    {
+      "title": "Counterfactual Explanations for Time Series Forecasting",
+      "year": "2023",
+      "url": "https://doi.org/10.1109/icdm58522.2023.00180",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "AutoForecast: Automatic Time-Series Forecasting Model Selection",
+      "year": "2022",
+      "url": "https://doi.org/10.1145/3511808.3557241",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Model Selection Approach for Time Series Forecasting",
+      "year": "2019",
+      "url": "https://doi.org/10.1109/aict47866.2019.8981768",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Forecasting Agricultural Commodity Prices Using Model Selection Framework With Time Series Features and Forecast Horizons",
+      "year": "2020",
+      "url": "https://doi.org/10.1109/access.2020.2971591",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Automated Model Selection for Multivariate Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1145/3774904.3792332",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Model selection for weakly dependent time series forecasting",
+      "year": "2012",
+      "url": "https://doi.org/10.3150/11-bej359",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Online Explainable Model Selection for Time Series Forecasting",
+      "year": "2023",
+      "url": "https://doi.org/10.1109/dsaa60987.2023.10302609",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Arima Model Optimal Selection for Time Series Forecasting",
+      "year": "2022",
+      "url": "https://doi.org/10.2478/sjpna-2022-0003",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Temporally Coherent Counterfactual Explanations for Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1007/978-3-032-37664-0_30",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "A time-reversed model selection approach to time series forecasting",
+      "year": "2022",
+      "url": "https://doi.org/10.1038/s41598-022-15120-x",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Week Ahead Wind Power Forecast Using A Time-Series Forecasting Model",
+      "year": "2023",
+      "url": "https://doi.org/10.1109/icaccs57279.2023.10112685",
+      "topic": "联合检索",
+      "event": 7
+    },
+    {
+      "title": "Homomorphic-Controlled Augmentation for Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1109/icassp55912.2026.11464462",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Two forecasting model selection methods based on time series image feature augmentation",
+      "year": "2025",
+      "url": "https://doi.org/10.1038/s41598-025-10072-4",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Stepwise Temporal Fading Augmentation for Time-Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1145/3805862.3805869",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Optimizing Multivariate Time Series Forecasting with Data Augmentation",
+      "year": "2024",
+      "url": "https://doi.org/10.3390/jrfm17110485",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "AutoForecast: Automatic Time-Series Forecasting Model Selection",
+      "year": "2022",
+      "url": "https://doi.org/10.1145/3511808.3557241",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Evolutionary Feature Selection for Time-Series Forecasting",
+      "year": "2024",
+      "url": "https://doi.org/10.1145/3605098.3636191",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Model Selection Approach for Time Series Forecasting",
+      "year": "2019",
+      "url": "https://doi.org/10.1109/aict47866.2019.8981768",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "A time-reversed model selection approach to time series forecasting",
+      "year": "2022",
+      "url": "https://doi.org/10.1038/s41598-022-15120-x",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Data augmentation in time series forecasting through inverted framework",
+      "year": "2026",
+      "url": "https://doi.org/10.1016/j.patrec.2026.01.019",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Towards Diverse and Coherent Augmentation for Time-Series Forecasting",
+      "year": "2023",
+      "url": "https://doi.org/10.1109/icassp49357.2023.10097273",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Efficient Test-Time Scaling for LLM-based Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1145/3770855.3818201",
+      "topic": "追查增强选择",
+      "event": 8
+    },
+    {
+      "title": "Automated Model Selection for Multivariate Time Series Forecasting",
+      "year": "2026",
+      "url": "https://doi.org/10.1145/3774904.3792332",
+      "topic": "追查增强选择",
+      "event": 8
+    }
+  ]
+}

@@ -5,12 +5,12 @@ This repository is a coursework extension of the original [PULSE](https://github
 课程材料
 
 - [课程报告](report.md)
-- [相关进展综述](相关进展综述.md)
+- [Agent 生成的相关进展综述](相关进展综述.md) · [检索与离线复现](agent/README.md)
 - [部署与测试记录](docs/coursework-status.md)
 
 当前状态
 
-原始 PULSE 代码已保留，课程扩展处于开发阶段。候选创新点仍需由文献检索 Agent 完成论文与专利查新后确定，实验结果以仓库中的实际日志为准。
+已完成论文检索与专利初筛。课程扩展拟检验同一模型逐日替换的成对收益，尚待补查和训练验证。
 
 ---
 

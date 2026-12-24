@@ -106,4 +106,6 @@ router_buffer, _ = self.router_sender(feat_x, feat_y, feat_y, attn_mask=None)
 
 ## 6. 课程拓展与实验计划
 
+见 [Agent 检索方法](agent/README.md) 和 [相关进展综述](相关进展综述.md)。ForecastCF 已有输入扰动，Arbitrated Ensemble 已用元学习估计模型误差。拟检验的区别是固定同一模型，在同一窗口上逐日替换，以未来标签完全到达后的成对误差差值监督选择，并保留拒绝替换选项。专利初筛的分页范围、失败查询和比对位置详见综述第 2 节。
+
 拟增加反事实周期扰动、历史预测收益校准和选择性融合模块。该创新点必须先经过文献检索 Agent 和专利查新。最终实验应比较原始 PULSE、无选择的周期替换、可靠性评分模型和完整 R-PULSE，并报告 MSE、MAE、参数量、推理时间及异常窗口表现。

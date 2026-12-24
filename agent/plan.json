@@ -1,0 +1,9 @@
+{
+  "seed": ["2605.16793", "2409.18479", "2107.14317"],
+  "topics": [
+    ["周期建模", "time series forecasting periodic patterns CycleNet", "phase evolution time series forecasting", "periodic|phase|seasonal|cycle"],
+    ["窗口干预", "time series forecasting counterfactual explanations perturbation", "feature importance time series predictions window removal", "counterfactual|perturbation|occlusion|feature importance|explainab"],
+    ["预测选择", "time series forecasting dynamic ensemble selection forecast errors", "FFORMA feature based forecast model averaging", "ensemble|combination|averaging|selection|weighting"],
+    ["联合检索", "time series forecasting counterfactual replacement forecast error model selection", "time series forecasting input selection historical forecast loss", "counterfactual|replacement|selection"]
+  ]
+}
